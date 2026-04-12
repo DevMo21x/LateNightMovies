@@ -22,7 +22,9 @@ export function MovieCard({ movie }: MovieCardProps) {
           />
         ) : (
           <div className="flex h-full w-full items-end bg-[linear-gradient(160deg,#1c2942,#0a0d18)] p-6">
-            <p className="font-display text-4xl leading-none text-white">{movie.title}</p>
+            <p className="font-display text-4xl leading-none text-white">
+              {movie.title}
+            </p>
           </div>
         )}
 
@@ -40,23 +42,32 @@ export function MovieCard({ movie }: MovieCardProps) {
               {movie.releaseYear ?? "Now Showing"}
             </p>
             {movie.reviewCount ? (
-              <p className="text-xs text-slate-400">{movie.reviewCount} critic reviews</p>
+              <p className="text-xs text-slate-400">
+                {movie.reviewCount} critic reviews
+              </p>
             ) : null}
           </div>
 
-          <h2 className="font-display text-4xl leading-none text-white">{movie.title}</h2>
+          <h2 className="font-display text-4xl leading-none text-white">
+            {movie.title}
+          </h2>
 
           {movie.overview ? (
-            <p className="line-clamp-3 text-sm leading-6 text-slate-300">{movie.overview}</p>
+            <p className="line-clamp-3 text-sm leading-6 text-slate-300">
+              {movie.overview}
+            </p>
           ) : (
             <p className="text-sm leading-6 text-slate-400">
-              Open the details page to read critic reactions and explore the movie further.
+              Open the details page to read critic reactions and explore the
+              movie further.
             </p>
           )}
         </div>
 
         <div className="mt-auto flex items-center justify-between gap-3 border-t border-white/10 pt-4 text-sm">
-          <span className="font-medium text-slate-200">{formatScoreLabel(movie.averageScore)}</span>
+          <span className="font-medium text-slate-200">
+            {formatScoreLabel(movie.averageScore)}
+          </span>
           <span className="rounded-full bg-white/6 px-3 py-1 font-semibold text-white transition group-hover:bg-amber-300/15 group-hover:text-amber-100">
             Read reviews
           </span>

@@ -10,9 +10,15 @@ export function ReviewCard({ review }: ReviewCardProps) {
     <article className="surface-card rounded-[1.75rem] p-5 sm:p-6">
       <div className="flex flex-col gap-3 border-b border-white/10 pb-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <p className="text-xs tracking-[0.22em] text-amber-100 uppercase">Critic review</p>
-          <h2 className="mt-2 text-xl font-bold text-white">{review.criticName}</h2>
-          {review.headline ? <p className="mt-1 text-sm text-slate-300">{review.headline}</p> : null}
+          <p className="text-xs tracking-[0.22em] text-amber-100 uppercase">
+            Critic review
+          </p>
+          <h2 className="mt-2 text-xl font-bold text-white">
+            {review.criticName}
+          </h2>
+          {review.headline ? (
+            <p className="mt-1 text-sm text-slate-300">{review.headline}</p>
+          ) : null}
         </div>
 
         <div className="flex flex-wrap items-center gap-2 text-sm text-slate-300">
@@ -29,7 +35,9 @@ export function ReviewCard({ review }: ReviewCardProps) {
         </div>
       </div>
 
-      <p className="mt-4 text-sm leading-7 text-slate-200 sm:text-base">{review.content}</p>
+      <p className="mt-4 text-sm leading-7 text-slate-200 sm:text-base">
+        {review.content}
+      </p>
     </article>
   );
 }

@@ -63,14 +63,18 @@ function MovieDetailsContent({ movieId }: MovieDetailsContentProps) {
             />
           ) : (
             <div className="flex aspect-3/4 items-end bg-[linear-gradient(165deg,#1c2942,#090d18)] p-8">
-              <p className="font-display text-6xl leading-none text-white">{movie.title}</p>
+              <p className="font-display text-6xl leading-none text-white">
+                {movie.title}
+              </p>
             </div>
           )}
         </div>
 
         <div className="space-y-6">
           <div className="space-y-4">
-            <p className="text-xs tracking-[0.24em] text-amber-100 uppercase">Movie details</p>
+            <p className="text-xs tracking-[0.24em] text-amber-100 uppercase">
+              Movie details
+            </p>
             <h1 className="font-display text-balance text-6xl leading-none text-white sm:text-7xl">
               {movie.title}
             </h1>
@@ -96,20 +100,28 @@ function MovieDetailsContent({ movieId }: MovieDetailsContentProps) {
           </div>
 
           <div className="surface-card rounded-4xl p-6 sm:p-7">
-            <p className="text-xs tracking-[0.22em] text-slate-400 uppercase">Overview</p>
+            <p className="text-xs tracking-[0.22em] text-slate-400 uppercase">
+              Overview
+            </p>
             <p className="mt-4 text-base leading-8 text-slate-200">
-              {movie.overview || "No movie summary was provided by the API for this title."}
+              {movie.overview ||
+                "No movie summary was provided by the API for this title."}
             </p>
           </div>
 
           <section className="space-y-5">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p className="text-xs tracking-[0.22em] text-slate-400 uppercase">Published reactions</p>
-                <h2 className="font-display text-5xl leading-none text-white">Critic reviews</h2>
+                <p className="text-xs tracking-[0.22em] text-slate-400 uppercase">
+                  Published reactions
+                </p>
+                <h2 className="font-display text-5xl leading-none text-white">
+                  Critic reviews
+                </h2>
               </div>
               <p className="max-w-lg text-sm leading-7 text-slate-300">
-                Each review includes the critic name as required, plus score and publication date when available.
+                Each review includes the critic name as required, plus score and
+                publication date when available.
               </p>
             </div>
 

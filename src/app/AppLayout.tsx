@@ -17,11 +17,15 @@ export function AppLayout() {
         <header className="surface-card sticky top-4 z-20 rounded-full px-4 py-3 sm:px-6">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <Link to="/" className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-full border border-amber-200/30 bg-amber-300/12 text-sm font-extrabold tracking-[0.3em] text-amber-100">
-                LNM
+              <div className="grid h-11 w-11 place-items-center rounded-full border border-amber-200/30 bg-amber-300/12 text-amber-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.15)]">
+                <span className="pl-[0.18em] text-[0.72rem] leading-none font-extrabold tracking-[0.18em]">
+                  LNM
+                </span>
               </div>
               <div>
-                <p className="font-display text-3xl leading-none text-white">Late Night Movies</p>
+                <p className="font-display text-3xl leading-none text-white">
+                  Late Night Movies
+                </p>
                 <p className="text-xs tracking-[0.24em] text-slate-400 uppercase">
                   Critic-led movie discovery
                 </p>
@@ -42,7 +46,10 @@ export function AppLayout() {
 
         <footer className="border-t border-white/10 px-2 py-6 text-sm text-slate-400">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <p>Public movie catalog and critic reviews built with React, Vite, and Tailwind CSS.</p>
+            <p>
+              Public movie catalog and critic reviews built with React, Vite,
+              and Tailwind CSS.
+            </p>
             <p>Designed for a clean, responsive movie-going experience.</p>
           </div>
         </footer>

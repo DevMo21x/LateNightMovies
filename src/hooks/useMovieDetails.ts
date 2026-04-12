@@ -32,7 +32,10 @@ export function useMovieDetails(movieId: string) {
         setState({
           movie: null,
           isLoading: false,
-          error: error instanceof Error ? error.message : "Unable to load movie details.",
+          error:
+            error instanceof Error
+              ? error.message
+              : "Unable to load movie details.",
         });
       });
 

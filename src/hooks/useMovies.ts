@@ -32,7 +32,8 @@ export function useMovies() {
         setState({
           movies: [],
           isLoading: false,
-          error: error instanceof Error ? error.message : "Unable to load movies.",
+          error:
+            error instanceof Error ? error.message : "Unable to load movies.",
         });
       });
 

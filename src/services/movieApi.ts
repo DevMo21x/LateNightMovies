@@ -1,6 +1,8 @@
 import type { CriticReview, MovieDetails, MovieListItem } from "../types/movie";
 
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8080").replace(/\/$/, "");
+const API_BASE_URL = (
+  import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8080"
+).replace(/\/$/, "");
 const MOVIES_PATH = import.meta.env.VITE_MOVIES_PATH ?? "/movies";
 
 function buildUrl(path: string) {
@@ -23,7 +25,9 @@ async function requestJson(path: string, signal?: AbortSignal) {
 }
 
 function asRecord(value: unknown): Record<string, unknown> | null {
-  return typeof value === "object" && value !== null ? (value as Record<string, unknown>) : null;
+  return typeof value === "object" && value !== null
+    ? (value as Record<string, unknown>)
+    : null;
 }
 
 function asArray(value: unknown): unknown[] {
@@ -126,11 +130,26 @@ function normalizeMovie(item: unknown): MovieListItem | null {
   return {
     id,
     title,
-    posterUrl: pickFirstString(record, ["posterUrl", "poster", "posterImageUrl", "imageUrl"]),
+    posterUrl: pickFirstString(record, [
+      "posterUrl",
+      "poster",
+      "posterImageUrl",
+      "imageUrl",
+    ]),
     averageScore: normalizeScore(
-      pickFirstNumber(record, ["averageScore", "averageCriticScore", "avgScore", "rating", "score"]),
+      pickFirstNumber(record, [
+        "averageScore",
+        "averageCriticScore",
+        "avgScore",
+        "rating",
+        "score",
+      ]),
     ),
-    reviewCount: pickFirstNumber(record, ["reviewCount", "reviewsCount", "publishedReviewsCount"]),
+    reviewCount: pickFirstNumber(record, [
+      "reviewCount",
+      "reviewsCount",
+      "publishedReviewsCount",
+    ]),
     releaseYear: pickFirstNumber(record, ["releaseYear", "year"]),
     overview: pickFirstString(record, ["overview", "description", "synopsis"]),
   };
@@ -147,7 +166,13 @@ function normalizeReview(item: unknown): CriticReview | null {
   const criticName =
     pickFirstString(record, ["criticName", "reviewerName", "author", "name"]) ??
     pickFirstString(criticRecord ?? {}, ["name", "fullName"]);
-  const content = pickFirstString(record, ["content", "review", "reviewText", "body", "comment"]);
+  const content = pickFirstString(record, [
+    "content",
+    "review",
+    "reviewText",
+    "body",
+    "comment",
+  ]);
 
   if (!criticName || !content) {
     return null;
@@ -171,12 +196,17 @@ function normalizeReview(item: unknown): CriticReview | null {
     criticName,
     headline: pickFirstString(record, ["headline", "title"]),
     content,
-    score: normalizeScore(pickFirstNumber(record, ["score", "rating", "stars"])),
+    score: normalizeScore(
+      pickFirstNumber(record, ["score", "rating", "stars"]),
+    ),
     publishedAt: pickFirstString(record, ["publishedAt", "date", "createdAt"]),
   };
 }
 
-function normalizeMovieDetails(moviePayload: unknown, reviewsPayload?: unknown): MovieDetails | null {
+function normalizeMovieDetails(
+  moviePayload: unknown,
+  reviewsPayload?: unknown,
+): MovieDetails | null {
   const baseMovie = normalizeMovie(moviePayload);
 
   if (!baseMovie) {
@@ -184,7 +214,9 @@ function normalizeMovieDetails(moviePayload: unknown, reviewsPayload?: unknown):
   }
 
   const movieRecord = asRecord(moviePayload) ?? {};
-  const nestedReviews = Array.isArray(movieRecord.reviews) ? movieRecord.reviews : [];
+  const nestedReviews = Array.isArray(movieRecord.reviews)
+    ? movieRecord.reviews
+    : [];
   const externalReviews = asArray(reviewsPayload);
   const normalizedReviews = [...nestedReviews, ...externalReviews]
     .map((review) => normalizeReview(review))
@@ -211,7 +243,10 @@ export async function fetchMovieDetails(movieId: string, signal?: AbortSignal) {
   let reviewsPayload: unknown;
   if (!Array.isArray(movieRecord?.reviews)) {
     try {
-      reviewsPayload = await requestJson(`${MOVIES_PATH}/${movieId}/reviews`, signal);
+      reviewsPayload = await requestJson(
+        `${MOVIES_PATH}/${movieId}/reviews`,
+        signal,
+      );
     } catch {
       reviewsPayload = [];
     }
@@ -220,7 +255,9 @@ export async function fetchMovieDetails(movieId: string, signal?: AbortSignal) {
   const normalizedMovie = normalizeMovieDetails(moviePayload, reviewsPayload);
 
   if (!normalizedMovie) {
-    throw new Error("The API response did not match the expected movie format.");
+    throw new Error(
+      "The API response did not match the expected movie format.",
+    );
   }
 
   return normalizedMovie;
