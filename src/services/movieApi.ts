@@ -207,6 +207,9 @@ function normalizeMovie(item: unknown): MovieListItem | null {
       pickFirstNumber(record, [
         "averageScore",
         "averageCriticScore",
+        "criticAverageScore",
+        "averageCreticScore",
+        "creticAverageScore",
         "avgScore",
         "rating",
         "score",
