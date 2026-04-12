@@ -1,0 +1,142 @@
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap");
+@import "tailwindcss";
+
+:root {
+	font-family: "Manrope", sans-serif;
+	color: #f5efe2;
+	background:
+		radial-gradient(circle at top, rgba(214, 176, 84, 0.16), transparent 30%),
+		linear-gradient(180deg, #090d18 0%, #121826 45%, #0b1020 100%);
+	color-scheme: dark;
+	--color-ink: #f5efe2;
+	--color-muted: #b5bccd;
+	--color-panel: rgba(12, 17, 31, 0.86);
+	--color-panel-strong: rgba(18, 24, 38, 0.96);
+	--color-border: rgba(245, 239, 226, 0.12);
+	--color-accent: #d6b054;
+	--color-accent-soft: #efd8a0;
+	--color-danger: #f0a6a6;
+	--shadow-panel: 0 24px 80px rgba(0, 0, 0, 0.32);
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+body {
+	margin: 0;
+	min-width: 320px;
+	min-height: 100vh;
+	background: transparent;
+}
+
+a {
+	color: inherit;
+	text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+	font: inherit;
+}
+
+#root {
+	min-height: 100vh;
+}
+
+.font-display {
+	font-family: "Cormorant Garamond", serif;
+}
+
+.app-shell {
+	position: relative;
+	min-height: 100vh;
+	overflow: hidden;
+}
+
+.app-shell::before,
+.app-shell::after {
+	content: "";
+	position: fixed;
+	inset: auto;
+	pointer-events: none;
+	z-index: 0;
+	border-radius: 9999px;
+	filter: blur(60px);
+}
+
+.app-shell::before {
+	top: 4rem;
+	right: -8rem;
+	width: 20rem;
+	height: 20rem;
+	background: rgba(214, 176, 84, 0.08);
+}
+
+.app-shell::after {
+	bottom: 6rem;
+	left: -10rem;
+	width: 24rem;
+	height: 24rem;
+	background: rgba(100, 121, 184, 0.12);
+}
+
+.surface-card {
+	background: var(--color-panel);
+	border: 1px solid var(--color-border);
+	box-shadow: var(--shadow-panel);
+	backdrop-filter: blur(22px);
+}
+
+.hero-grid {
+	background-image:
+		linear-gradient(rgba(245, 239, 226, 0.06) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(245, 239, 226, 0.06) 1px, transparent 1px);
+	background-size: 48px 48px;
+	mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9), transparent 92%);
+}
+
+.poster-glow {
+	position: relative;
+}
+
+.poster-glow::after {
+	content: "";
+	position: absolute;
+	inset: auto 12% -10% 12%;
+	height: 20%;
+	border-radius: 9999px;
+	background: rgba(214, 176, 84, 0.28);
+	filter: blur(30px);
+	z-index: -1;
+}
+
+.text-balance {
+	text-wrap: balance;
+}
+
+@keyframes fade-up {
+	from {
+		opacity: 0;
+		transform: translateY(18px);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.animate-fade-up {
+	animation: fade-up 700ms ease-out both;
+}
+
+.animate-fade-up-delay {
+	animation: fade-up 700ms 140ms ease-out both;
+}

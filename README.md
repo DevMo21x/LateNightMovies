@@ -1,75 +1,55 @@
-# React + TypeScript + Vite
+# Late Night Movies
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Public-facing React app for browsing movies and reading published critic reviews.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- React 19
+- Vite 8
+- TypeScript
+- Tailwind CSS 4
+- React Router 7
 
-## React Compiler
+## Features
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+- Home page showing all movies with poster, title, and average critic score
+- Movie details page with published critic reviews
+- Critic names shown on every review card
+- Responsive layout designed for mobile, tablet, and desktop
+- Configurable API base URL for connecting to the backend built in earlier sprints
 
-Note: This will impact Vite dev & build performances.
+## Environment Variables
 
-## Expanding the ESLint configuration
+Copy `.env.example` into `.env` and point it at your API.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+VITE_API_BASE_URL=http://localhost:8080
+VITE_MOVIES_PATH=/movies
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+The app assumes the following endpoints by default:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- `GET /movies`
+- `GET /movies/:movieId`
+- `GET /movies/:movieId/reviews`
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+The response adapters are defensive and can handle several common field name variations, but aligning the API to the structure above is the cleanest option.
+
+## Run Locally
+
+```bash
+npm install
+npm run dev
 ```
+
+## Build
+
+```bash
+npm run build
+```
+
+## Project Notes
+
+- The UI is intentionally cinematic rather than dashboard-like.
+- Empty, loading, and error states are handled on both major routes.
+- Movie scores are normalized to a 5-point display scale when the API returns 10-point or 100-point values.
