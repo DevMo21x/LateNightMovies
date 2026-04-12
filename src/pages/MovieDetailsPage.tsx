@@ -2,7 +2,12 @@ import { Link, useParams } from "react-router-dom";
 import { PageMessage } from "../components/PageMessage";
 import { ReviewCard } from "../components/ReviewCard";
 import { useMovieDetails } from "../hooks/useMovieDetails";
-import { formatScore, formatScoreLabel } from "../utils/formatters";
+import {
+  formatReleaseDate,
+  formatRuntime,
+  formatScore,
+  formatScoreLabel,
+} from "../utils/formatters";
 
 type MovieDetailsContentProps = {
   movieId: string;
@@ -96,6 +101,38 @@ function MovieDetailsContent({ movieId }: MovieDetailsContentProps) {
                   {movie.reviewCount} published reviews
                 </span>
               ) : null}
+            </div>
+          </div>
+
+          <div className="surface-card rounded-4xl p-6 sm:p-7">
+            <p className="text-xs tracking-[0.22em] text-slate-400 uppercase">
+              Quick facts
+            </p>
+            <div className="mt-4 grid gap-4 sm:grid-cols-3">
+              <div className="rounded-3xl border border-white/10 bg-white/5 p-4">
+                <p className="text-xs tracking-[0.18em] text-slate-400 uppercase">
+                  Rating
+                </p>
+                <p className="mt-2 text-lg font-semibold text-white">
+                  {formatScore(movie.averageScore)}
+                </p>
+              </div>
+              <div className="rounded-3xl border border-white/10 bg-white/5 p-4">
+                <p className="text-xs tracking-[0.18em] text-slate-400 uppercase">
+                  Release date
+                </p>
+                <p className="mt-2 text-lg font-semibold text-white">
+                  {formatReleaseDate(movie.releaseDate)}
+                </p>
+              </div>
+              <div className="rounded-3xl border border-white/10 bg-white/5 p-4">
+                <p className="text-xs tracking-[0.18em] text-slate-400 uppercase">
+                  Run time
+                </p>
+                <p className="mt-2 text-lg font-semibold text-white">
+                  {formatRuntime(movie.runtime)}
+                </p>
+              </div>
             </div>
           </div>
 

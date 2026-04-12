@@ -5,6 +5,8 @@ export type MovieListItem = {
   averageScore: number | null;
   reviewCount: number | null;
   releaseYear: number | null;
+  releaseDate: string | null;
+  runtime: string | null;
   overview: string | null;
 };
 

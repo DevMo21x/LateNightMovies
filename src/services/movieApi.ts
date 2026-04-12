@@ -83,6 +83,15 @@ function getString(value: unknown): string | null {
   return null;
 }
 
+function getYearFromDate(value: string | null) {
+  if (!value) {
+    return null;
+  }
+
+  const parsedDate = new Date(value);
+  return Number.isNaN(parsedDate.getTime()) ? null : parsedDate.getFullYear();
+}
+
 function getIdentifier(value: unknown): string | null {
   const stringValue = getString(value);
 
@@ -220,7 +229,17 @@ function normalizeMovie(item: unknown): MovieListItem | null {
       "reviewsCount",
       "publishedReviewsCount",
     ]),
-    releaseYear: pickFirstNumber(record, ["releaseYear", "year"]),
+    releaseYear:
+      pickFirstNumber(record, ["releaseYear", "year"]) ??
+      getYearFromDate(
+        pickFirstString(record, ["releaseDate", "releasedAt", "premiereDate"]),
+      ),
+    releaseDate: pickFirstString(record, [
+      "releaseDate",
+      "releasedAt",
+      "premiereDate",
+    ]),
+    runtime: pickFirstString(record, ["runtime", "duration", "runTime"]),
     overview: pickFirstString(record, ["overview", "description", "synopsis"]),
   };
 }
