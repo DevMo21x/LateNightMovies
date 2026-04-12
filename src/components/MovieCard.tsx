@@ -30,14 +30,14 @@ export function MovieCard({ movie }: MovieCardProps) {
 
         <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_45%,rgba(6,9,16,0.85)_100%)]" />
 
-        <div className="absolute left-5 top-5 inline-flex rounded-full border border-amber-200/30 bg-black/35 px-3 py-1 text-xs font-semibold tracking-[0.18em] text-amber-100 uppercase backdrop-blur-md">
+        <div className="absolute left-4 top-4 inline-flex max-w-[calc(100%-2rem)] rounded-full border border-amber-200/30 bg-black/35 px-3 py-1 text-[0.65rem] font-semibold tracking-[0.16em] text-amber-100 uppercase backdrop-blur-md sm:left-5 sm:top-5 sm:text-xs sm:tracking-[0.18em]">
           {formatScore(movie.averageScore)}
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col gap-4 p-5">
+      <div className="flex flex-1 flex-col gap-4 p-4 sm:p-5">
         <div className="space-y-2">
-          <div className="flex items-center justify-between gap-3">
+          <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
             <p className="text-xs tracking-[0.22em] text-slate-400 uppercase">
               {movie.releaseYear ?? "Now Showing"}
             </p>
@@ -48,7 +48,7 @@ export function MovieCard({ movie }: MovieCardProps) {
             ) : null}
           </div>
 
-          <h2 className="font-display text-4xl leading-none text-white">
+          <h2 className="font-display text-3xl leading-none text-white sm:text-4xl">
             {movie.title}
           </h2>
 
@@ -64,8 +64,8 @@ export function MovieCard({ movie }: MovieCardProps) {
           )}
         </div>
 
-        <div className="mt-auto flex items-center justify-between gap-3 border-t border-white/10 pt-4 text-sm">
-          <span className="font-medium text-slate-200">
+        <div className="mt-auto flex flex-col items-start gap-3 border-t border-white/10 pt-4 text-sm sm:flex-row sm:items-center sm:justify-between">
+          <span className="font-medium leading-6 text-slate-200">
             {formatScoreLabel(movie.averageScore)}
           </span>
           <span className="rounded-full bg-white/6 px-3 py-1 font-semibold text-white transition group-hover:bg-amber-300/15 group-hover:text-amber-100">

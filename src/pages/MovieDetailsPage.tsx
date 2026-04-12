@@ -50,7 +50,7 @@ function MovieDetailsContent({ movieId }: MovieDetailsContentProps) {
   }
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-8 sm:space-y-10">
       <Link
         to="/"
         className="inline-flex rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-slate-200 transition hover:border-white/20 hover:bg-white/8"
@@ -67,8 +67,8 @@ function MovieDetailsContent({ movieId }: MovieDetailsContentProps) {
               className="aspect-3/4 h-full w-full object-cover"
             />
           ) : (
-            <div className="flex aspect-3/4 items-end bg-[linear-gradient(165deg,#1c2942,#090d18)] p-8">
-              <p className="font-display text-6xl leading-none text-white">
+            <div className="flex aspect-3/4 items-end bg-[linear-gradient(165deg,#1c2942,#090d18)] p-6 sm:p-8">
+              <p className="font-display text-4xl leading-none text-white sm:text-6xl">
                 {movie.title}
               </p>
             </div>
@@ -80,7 +80,7 @@ function MovieDetailsContent({ movieId }: MovieDetailsContentProps) {
             <p className="text-xs tracking-[0.24em] text-amber-100 uppercase">
               Movie details
             </p>
-            <h1 className="font-display text-balance text-6xl leading-none text-white sm:text-7xl">
+            <h1 className="font-display text-balance text-5xl leading-none text-white sm:text-7xl">
               {movie.title}
             </h1>
 
@@ -113,7 +113,7 @@ function MovieDetailsContent({ movieId }: MovieDetailsContentProps) {
                 <p className="text-xs tracking-[0.18em] text-slate-400 uppercase">
                   Rating
                 </p>
-                <p className="mt-2 text-lg font-semibold text-white">
+                <p className="mt-2 text-base font-semibold text-white sm:text-lg">
                   {formatScore(movie.averageScore)}
                 </p>
               </div>
@@ -121,7 +121,7 @@ function MovieDetailsContent({ movieId }: MovieDetailsContentProps) {
                 <p className="text-xs tracking-[0.18em] text-slate-400 uppercase">
                   Release date
                 </p>
-                <p className="mt-2 text-lg font-semibold text-white">
+                <p className="mt-2 text-base font-semibold text-white sm:text-lg">
                   {formatReleaseDate(movie.releaseDate)}
                 </p>
               </div>
@@ -129,7 +129,7 @@ function MovieDetailsContent({ movieId }: MovieDetailsContentProps) {
                 <p className="text-xs tracking-[0.18em] text-slate-400 uppercase">
                   Run time
                 </p>
-                <p className="mt-2 text-lg font-semibold text-white">
+                <p className="mt-2 text-base font-semibold text-white sm:text-lg">
                   {formatRuntime(movie.runtime)}
                 </p>
               </div>
@@ -152,7 +152,7 @@ function MovieDetailsContent({ movieId }: MovieDetailsContentProps) {
                 <p className="text-xs tracking-[0.22em] text-slate-400 uppercase">
                   Published reactions
                 </p>
-                <h2 className="font-display text-5xl leading-none text-white">
+                <h2 className="font-display text-4xl leading-none text-white sm:text-5xl">
                   Critic reviews
                 </h2>
               </div>

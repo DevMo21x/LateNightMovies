@@ -14,22 +14,22 @@ export function AppLayout() {
       <div className="hero-grid pointer-events-none fixed inset-0 z-0 opacity-30" />
 
       <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-7xl flex-col px-4 py-6 sm:px-6 lg:px-8">
-        <header className="surface-card sticky top-4 z-20 rounded-full px-4 py-3 sm:px-6">
+        <header className="surface-card sticky top-3 z-20 rounded-[1.75rem] px-4 py-3 sm:top-4 sm:rounded-full sm:px-6">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <Link to="/" className="flex items-center gap-3">
-              <div className="grid h-11 w-11 place-items-center rounded-full border border-amber-200/30 bg-amber-300/12 text-amber-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.15)]">
+            <Link to="/" className="flex min-w-0 items-center gap-3">
+              <div className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-amber-200/30 bg-amber-300/12 text-amber-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.15)] sm:h-11 sm:w-11">
                 <span className="pl-[0.18em] text-[0.72rem] leading-none font-extrabold tracking-[0.18em]">
                   LNM
                 </span>
               </div>
-              <div className="flex min-h-11 items-center">
-                <p className="font-display text-3xl leading-none text-white">
+              <div className="flex min-h-10 min-w-0 items-center sm:min-h-11">
+                <p className="font-display text-2xl leading-none text-white sm:text-3xl">
                   Late Night Movies
                 </p>
               </div>
             </Link>
 
-            <nav className="flex items-center gap-2">
+            <nav className="flex items-center gap-2 self-start sm:self-auto">
               <NavLink to="/" end className={navLinkClassName}>
                 Movies
               </NavLink>
@@ -43,11 +43,13 @@ export function AppLayout() {
 
         <footer className="border-t border-white/10 px-2 py-6 text-sm text-slate-400">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <p>
+            <p className="max-w-2xl text-sm leading-6">
               Public movie catalog and critic reviews built with React, Vite,
               and Tailwind CSS.
             </p>
-            <p>Designed for a clean, responsive movie-going experience.</p>
+            <p className="text-sm leading-6">
+              Designed for a clean, responsive movie-going experience.
+            </p>
           </div>
         </footer>
       </div>

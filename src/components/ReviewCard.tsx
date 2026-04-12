@@ -13,7 +13,7 @@ export function ReviewCard({ review }: ReviewCardProps) {
           <p className="text-xs tracking-[0.22em] text-amber-100 uppercase">
             Critic review
           </p>
-          <h2 className="mt-2 text-xl font-bold text-white">
+          <h2 className="mt-2 text-lg font-bold text-white sm:text-xl">
             {review.criticName}
           </h2>
           {review.headline ? (
