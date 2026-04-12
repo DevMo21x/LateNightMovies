@@ -22,12 +22,9 @@ export function AppLayout() {
                   LNM
                 </span>
               </div>
-              <div>
+              <div className="flex min-h-11 items-center">
                 <p className="font-display text-3xl leading-none text-white">
                   Late Night Movies
-                </p>
-                <p className="text-xs tracking-[0.24em] text-slate-400 uppercase">
-                  Critic-led movie discovery
                 </p>
               </div>
             </Link>

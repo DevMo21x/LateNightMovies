@@ -23,15 +23,18 @@ Public-facing React app for browsing movies and reading published critic reviews
 Copy `.env.example` into `.env` and point it at your API.
 
 ```bash
-VITE_API_BASE_URL=http://localhost:8080
-VITE_MOVIES_PATH=/movies
+VITE_API_BASE_URL=
+VITE_MOVIES_PATH=/api/movies
+VITE_REVIEWS_PATH=/api/reviews
 ```
+
+During local development, Vite proxies `/api/*` requests to `http://127.0.0.1:5148`, so the browser does not need direct CORS access to the ASP.NET API.
 
 The app assumes the following endpoints by default:
 
-- `GET /movies`
-- `GET /movies/:movieId`
-- `GET /movies/:movieId/reviews`
+- `GET /api/movies`
+- `GET /api/movies/:movieId`
+- `GET /api/reviews?movieId=:movieId`
 
 The response adapters are defensive and can handle several common field name variations, but aligning the API to the structure above is the cleanest option.
 

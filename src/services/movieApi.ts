@@ -4,18 +4,41 @@ const API_BASE_URL = (
   import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8080"
 ).replace(/\/$/, "");
 const MOVIES_PATH = import.meta.env.VITE_MOVIES_PATH ?? "/movies";
+const REVIEWS_PATH =
+  import.meta.env.VITE_REVIEWS_PATH ?? `${MOVIES_PATH}/:movieId/reviews`;
 
 function buildUrl(path: string) {
   return `${API_BASE_URL}${path.startsWith("/") ? path : `/${path}`}`;
 }
 
+function buildReviewsPath(movieId: string) {
+  if (REVIEWS_PATH.includes(":movieId")) {
+    return REVIEWS_PATH.replace(":movieId", encodeURIComponent(movieId));
+  }
+
+  const separator = REVIEWS_PATH.includes("?") ? "&" : "?";
+  return `${REVIEWS_PATH}${separator}movieId=${encodeURIComponent(movieId)}`;
+}
+
 async function requestJson(path: string, signal?: AbortSignal) {
-  const response = await fetch(buildUrl(path), {
-    headers: {
-      Accept: "application/json",
-    },
-    signal,
-  });
+  let response: Response;
+
+  try {
+    response = await fetch(buildUrl(path), {
+      headers: {
+        Accept: "application/json",
+      },
+      signal,
+    });
+  } catch (error) {
+    if (error instanceof DOMException && error.name === "AbortError") {
+      throw error;
+    }
+
+    throw new Error(
+      `Could not reach the movie API at ${buildUrl(path)}. Check that the API server is running, that VITE_API_BASE_URL is correct, and that CORS is enabled for the frontend origin.`,
+    );
+  }
 
   if (!response.ok) {
     throw new Error(`Request failed with status ${response.status}.`);
@@ -60,6 +83,20 @@ function getString(value: unknown): string | null {
   return null;
 }
 
+function getIdentifier(value: unknown): string | null {
+  const stringValue = getString(value);
+
+  if (stringValue) {
+    return stringValue;
+  }
+
+  if (typeof value === "number" && Number.isFinite(value)) {
+    return String(value);
+  }
+
+  return null;
+}
+
 function getNumber(value: unknown): number | null {
   if (typeof value === "number" && Number.isFinite(value)) {
     return value;
@@ -97,6 +134,36 @@ function pickFirstNumber(record: Record<string, unknown>, keys: string[]) {
   return null;
 }
 
+function pickFirstIdentifier(record: Record<string, unknown>, keys: string[]) {
+  for (const key of keys) {
+    const value = getIdentifier(record[key]);
+
+    if (value) {
+      return value;
+    }
+  }
+
+  return null;
+}
+
+function unwrapRecord(value: unknown, keys: string[]) {
+  const directRecord = asRecord(value);
+
+  if (!directRecord) {
+    return null;
+  }
+
+  for (const key of keys) {
+    const nestedRecord = asRecord(directRecord[key]);
+
+    if (nestedRecord) {
+      return nestedRecord;
+    }
+  }
+
+  return directRecord;
+}
+
 function normalizeScore(rawScore: number | null) {
   if (rawScore === null) {
     return null;
@@ -114,13 +181,13 @@ function normalizeScore(rawScore: number | null) {
 }
 
 function normalizeMovie(item: unknown): MovieListItem | null {
-  const record = asRecord(item);
+  const record = unwrapRecord(item, ["data", "movie", "item"]);
 
   if (!record) {
     return null;
   }
 
-  const id = pickFirstString(record, ["id", "movieId", "_id", "slug"]);
+  const id = pickFirstIdentifier(record, ["id", "movieId", "_id", "slug"]);
   const title = pickFirstString(record, ["title", "name", "movieTitle"]);
 
   if (!id || !title) {
@@ -238,15 +305,12 @@ export async function fetchMovies(signal?: AbortSignal) {
 
 export async function fetchMovieDetails(movieId: string, signal?: AbortSignal) {
   const moviePayload = await requestJson(`${MOVIES_PATH}/${movieId}`, signal);
-  const movieRecord = asRecord(moviePayload);
+  const movieRecord = unwrapRecord(moviePayload, ["data", "movie", "item"]);
 
   let reviewsPayload: unknown;
   if (!Array.isArray(movieRecord?.reviews)) {
     try {
-      reviewsPayload = await requestJson(
-        `${MOVIES_PATH}/${movieId}/reviews`,
-        signal,
-      );
+      reviewsPayload = await requestJson(buildReviewsPath(movieId), signal);
     } catch {
       reviewsPayload = [];
     }
